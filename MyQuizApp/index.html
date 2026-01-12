@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Tech Path - Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        
+        <section id="home-screen" class="full-screen-center">
+            <div class="hero-content">
+                <h1>Welcome to the Quiz App</h1>
+                <p>Test Your Knowledge & Challenge Yourself!</p>
+                <button id="go-to-login-btn">Get Started</button>
+            </div>
+        </section>
+
+        <section id="loading-screen" class="hide">
+            <div class="loader"></div>
+            <p style="color: white;">Preparing your questions...</p>
+        </section>
+
+        <section id="login-screen" class="quiz-card hide">
+            <h1>User Login</h1>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="user-name" required>
+                </div>
+                
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="user-pass" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Nickname</label>
+                        <input type="text" id="user-nickname" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>University Name</label>
+                    <input type="text" id="user-university" required>
+                </div>
+
+                <div class="flex-row">
+                    <div class="input-group">
+                        <label>Course</label>
+                        <input type="text" id="user-course" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Year</label>
+                        <input type="number" id="user-year" min="1" max="4" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Select Subject</label>
+                    <select id="user-subject">
+                        <option value="webdev">Web Development</option>
+                        <option value="java">Java Programming</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Knowledge Level</label>
+                    <select id="user-level">
+                        <option value="basic">Basic</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advance">Advance</option>
+                    </select>
+                </div>
+                <button type="submit" id="start-game-btn">Enter Quiz</button>
+            </form>
+        </section>
+
+        <section id="quiz-screen" class="quiz-card hide">
+            <h1 id="welcome-msg"></h1>
+            <div id="question-container">
+                <h2 id="question"></h2>
+                <div id="answer-buttons" class="btn-grid"></div>
+            </div>
+            <button id="next-btn" class="hide">Next Question</button>
+
+            </section>
+
+        <section id="portfolio-screen" class="quiz-card hide">
+            <h1>Student Analytics</h1>
+            <div class="flex-row" style="align-items: center;">
+                <div style="width: 40%;"><canvas id="completionPieChart"></canvas></div>
+                <div id="subject-stats-list" style="width: 55%; text-align: left;"></div>
+            </div>
+            <div class="flex-row" style="margin-top: 20px;">
+                <button id="download-cert-btn" class="btn" style="background: #f39c12;">Download Certificate</button>
+                <button onclick="location.reload()" class="btn">Back to Home</button>
+            </div>
+        </section>
+
+        <div id="certificate-template" style="position: absolute; left: -9999px;">
+            <div id="cert-content" style="width: 800px; height: 600px; padding: 50px; background: white; border: 20px solid #007bff; text-align: center; font-family: 'serif';">
+                <h1 style="font-size: 50px; color: #000000 !important; margin-bottom: 20px;">Certificate of Completion</h1>
+                <p style="font-size: 20px; color: #000000 !important;">This is to certify that</p>
+                <h2 id="cert-name" style="font-size: 40px; color: #007bff !important; border-bottom: 2px solid #000; display: inline-block; margin: 20px 0;">Student Name</h2>
+                <p style="font-size: 20px; color: #000000 !important;">has successfully completed their Quiz Assessment</p>
+                <div style="margin-top: 50px;">
+                    <p id="cert-rank" style="font-size: 24px; font-weight: bold; color: #000000 !important;"></p>
+                    <p id="cert-date" style="color: #000000 !important;"></p>
+                </div>
+                <div style="margin-top: 50px; border-top: 1px solid #ccc; padding-top: 20px;">
+                    <p style="color: #000000 !important;">B.Tech Path - Quiz App Team</p>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
